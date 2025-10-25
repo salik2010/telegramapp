@@ -15,16 +15,17 @@ public class UserService {
     private final UserRepository userRepository;
 
     public UserDto getOrCreateUser(String telegramId) {
-        return userRepository.findByTelegramId(telegramId)
-                .map(UserDto::from)
+        User user = userRepository.findByTelegramId(telegramId)
                 .orElseGet(() -> {
-                    User user = User.builder()
+                    User newUser = User.builder()
                             .telegramId(telegramId)
+                            .username("Новый пользователь")
                             .role(Role.CLIENT)
                             .build();
-                    userRepository.save(user);
-                    return UserDto.from(user);
+                    return userRepository.save(newUser);
                 });
+
+        return UserDto.from(user);
     }
 }
 
